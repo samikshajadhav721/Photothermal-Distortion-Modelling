@@ -18,8 +18,13 @@ assert(isfolder(resultsFolder), ...
 controllerFile = fullfile(resultsFolder, ...
     'photothermal_integrated_controller_parameters.mat');
 
+if ~isfile(controllerFile)
+    controllerFile = fullfile(fileparts(projectFolder), ...
+        'photothermal_integrated_controller_parameters.mat');
+end
+
 assert(isfile(controllerFile), ...
-    'Controller parameter file not found.');
+    'Controller parameter file not found in Results or project root.');
 
 S = load(controllerFile);
 
