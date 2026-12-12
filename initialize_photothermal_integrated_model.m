@@ -1,0 +1,76 @@
+
+%% INITIALIZE INTEGRATED PHOTOTHERMAL MODEL
+
+clc;
+
+projectFolder = ...
+    'C:\Users\samij\Desktop\matlab project\Photothermal Distortion Modelling';
+
+%% 1. LOAD CONTROLLER PARAMETERS
+
+controllerFile = fullfile(projectFolder, ...
+    'photothermal_integrated_controller_parameters.mat');
+
+S = load(controllerFile);
+
+H_param       = S.H_param;
+Q_param       = S.Q_param;
+weights_param = S.weights_param;
+F_param       = S.F_param;
+
+assert(isequal(size(H_param.Value),[201 9]));
+assert(isequal(size(Q_param.Value),[9 9]));
+assert(isequal(size(weights_param.Value),[201 1]));
+assert(isequal(size(F_param.Value),[201 9]));
+
+%% 2. LOAD THERMAL PLANT PARAMETERS
+
+thermalFile = fullfile(projectFolder, ...
+    'photothermal_stage9_2_parameters.mat');
+
+T = load(thermalFile);
+
+A = T.A;
+B = T.B;
+C = T.C;
+Dss = T.Dss;
+theta_initial = T.theta_initial;
+
+assert(isequal(size(A),[201 201]));
+assert(isequal(size(B),[201 1]));
+assert(isequal(size(C),[201 201]));
+assert(isequal(size(Dss),[201 1]));
+assert(isequal(size(theta_initial),[201 1]));
+
+%% 3. CREATE DYNAMIC LASER INPUT
+
+input_time = [0; 500; 1000; 1500; 1502];
+
+input_power = [0.01; 0.05; 0.10; 0.10; 0.10];
+
+Pabs_input = timeseries(input_power,input_time);
+
+%% 4. ASSIGN VARIABLES TO BASE WORKSPACE
+
+variableNames = {'H_param','Q_param','weights_param','F_param', ...
+    'A','B','C','Dss','theta_initial','Pabs_input'};
+
+for k = 1:numel(variableNames)
+    assignin('base',variableNames{k},eval(variableNames{k}));
+end
+
+%% 5. INITIALIZATION REPORT
+
+fprintf('\n========================================\n');
+fprintf('PHOTOTHERMAL MODEL INITIALIZATION\n');
+fprintf('========================================\n');
+
+fprintf('Controller matrices: PASS\n');
+fprintf('Thermal state matrix: %d x %d\n',size(A));
+fprintf('Thermal input matrix: %d x %d\n',size(B));
+fprintf('Thermal output matrix: %d x %d\n',size(C));
+fprintf('Thermal feedthrough: %d x %d\n',size(Dss));
+fprintf('Initial temperature states: %d\n',numel(theta_initial));
+fprintf('Laser input time samples: %d\n',numel(input_time));
+
+fprintf('\nAll initialization variables loaded successfully.\n');
