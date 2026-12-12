@@ -151,7 +151,10 @@ The following figures illustrate the thermal response, thermally induced optical
 3. Add the following folders to the MATLAB path:
    - `MATLAB_Scripts`
    - `Simulink_Models`
-4. Ensure the required parameter files are available in the `Results` folder.
+4. Ensure that the following parameter files are available in the `Results` folder:
+
+- `photothermal_stage9_2_parameters.mat`
+- `photothermal_integrated_controller_parameters.mat`
 5. Open `photothermal_adaptive_compensation_full.slx` from the `Simulink_Models` folder.
 6. Initialize the model using its configured initialization callback.
 7. Run the simulation.
