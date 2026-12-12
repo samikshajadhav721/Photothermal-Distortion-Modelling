@@ -91,7 +91,7 @@ The integrated MATLAB/Simulink simulation demonstrated significant reduction in 
 
 ## Tools Used
 
-- MATLAB
+- MATLAB R2026b Update 1 (Version 26.2)
 - Simulink
 - Numerical modelling
 - Thermal analysis
