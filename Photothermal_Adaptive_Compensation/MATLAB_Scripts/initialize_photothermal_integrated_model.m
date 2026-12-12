@@ -43,8 +43,13 @@ assert(isequal(size(F_param.Value),[201 9]));
 thermalFile = fullfile(resultsFolder, ...
     'photothermal_stage9_2_parameters.mat');
 
+if ~isfile(thermalFile)
+    thermalFile = fullfile(fileparts(projectFolder), ...
+        'photothermal_stage9_2_parameters.mat');
+end
+
 assert(isfile(thermalFile), ...
-    'Thermal parameter file not found.');
+    'Thermal parameter file not found in Results or project root.');
 
 T = load(thermalFile);
 
