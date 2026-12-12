@@ -115,6 +115,27 @@ Under nominal simulated conditions:
 - Number of simulated radial thermal cells: 201.
 - Number of simulated mirror actuators: 9.
 
+## Visual Results
+
+The following figures illustrate the thermal response, thermally induced optical distortion, adaptive compensation performance, and actuator constraint verification obtained from the integrated simulation. 
+
+### 1. Thermal vs Compensated Optical Path Difference
+
+![Thermal vs Compensated OPD](Photothermal_Adaptive_Compensation/Figures/Stage10_Integrated/Stage10_Thermal_vs_Compensated_OPD.png)
+
+### 2. Temperature Response
+
+![Temperature Response](Photothermal_Adaptive_Compensation/Figures/Stage10_Integrated/Stage10_Temperature_Response.png)
+
+### 3. Actuator Displacement
+
+![Actuator Displacement](Photothermal_Adaptive_Compensation/Figures/Stage10_Integrated/Stage10_Actuator_Displacement.png)
+
+### 4. Actuator Constraint Verification
+
+![Actuator Constraints](Photothermal_Adaptive_Compensation/Figures/Stage10_Integrated/Stage10_Actuator_Constraints.png)
+
+
 ## How to Run the Project
 
 ### Requirements
