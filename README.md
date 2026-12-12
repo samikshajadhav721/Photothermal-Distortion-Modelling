@@ -190,6 +190,21 @@ The initialization script automatically loads the controller and thermal plant p
 - Evaluation of alternative actuator configurations and control strategies.
 - Extension of the model to more complex thermal and optical boundary conditions.
 
+## Reproducibility Checklist
+
+The following files and conditions are required to reproduce the integrated simulation:
+
+- [ ] MATLAB and Simulink installed.
+- [ ] All project MATLAB scripts available in `MATLAB_Scripts`.
+- [ ] Integrated Simulink model available in `Simulink_Models`.
+- [ ] `photothermal_stage9_2_parameters.mat` available in `Results`.
+- [ ] `photothermal_integrated_controller_parameters.mat` available in `Results`.
+- [ ] Project folders added to the MATLAB path.
+- [ ] Initialization script executed successfully.
+- [ ] Integrated Simulink simulation completed without errors.
+
+The simulation results may vary slightly depending on MATLAB version, solver settings, and numerical tolerances.
+
 ## Important Note
 
 This is a computational modelling and simulation project. The adaptive mirror and optical system are simulated; no physical deformable mirror or experimental optical setup was constructed or tested.
