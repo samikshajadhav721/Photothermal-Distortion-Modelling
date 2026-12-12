@@ -3,13 +3,23 @@
 
 clc;
 
-projectFolder = ...
-    'C:\Users\samij\Desktop\matlab project\Photothermal Distortion Modelling';
+%% FIND PROJECT FOLDER AUTOMATICALLY
+
+scriptFolder = fileparts(mfilename('fullpath'));
+projectFolder = fileparts(scriptFolder);
+
+resultsFolder = fullfile(projectFolder,'Results');
+
+assert(isfolder(resultsFolder), ...
+    'Results folder not found. Check project structure.');
 
 %% 1. LOAD CONTROLLER PARAMETERS
 
-controllerFile = fullfile(projectFolder, ...
+controllerFile = fullfile(resultsFolder, ...
     'photothermal_integrated_controller_parameters.mat');
+
+assert(isfile(controllerFile), ...
+    'Controller parameter file not found.');
 
 S = load(controllerFile);
 
@@ -25,8 +35,11 @@ assert(isequal(size(F_param.Value),[201 9]));
 
 %% 2. LOAD THERMAL PLANT PARAMETERS
 
-thermalFile = fullfile(projectFolder, ...
+thermalFile = fullfile(resultsFolder, ...
     'photothermal_stage9_2_parameters.mat');
+
+assert(isfile(thermalFile), ...
+    'Thermal parameter file not found.');
 
 T = load(thermalFile);
 
@@ -64,6 +77,8 @@ end
 fprintf('\n========================================\n');
 fprintf('PHOTOTHERMAL MODEL INITIALIZATION\n');
 fprintf('========================================\n');
+
+fprintf('Project folder: %s\n',projectFolder);
 
 fprintf('Controller matrices: PASS\n');
 fprintf('Thermal state matrix: %d x %d\n',size(A));
